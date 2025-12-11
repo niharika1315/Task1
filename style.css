@@ -1,0 +1,51 @@
+:root{
+  --nav-height:64px;
+  --bg: rgba(255,255,255,0.6);
+  --bg-scrolled: rgba(15,23,42,0.95);
+  --accent: #06b6d4;
+  --text: #0f172a;
+  --text-inverse: #ffffff;
+  --transition: 200ms ease;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;font-family:Inter,system-ui}
+
+.nav-wrap{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-height);
+  background:var(--bg);backdrop-filter:blur(6px);
+  display:flex;align-items:center;z-index:1000;
+  transition:background var(--transition), box-shadow var(--transition);
+}
+
+.nav{max-width:1100px;margin:0 auto;width:100%;display:flex;justify-content:space-between;padding:0 20px;align-items:center}
+
+.logo{height:36px;width:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#7c3aed)}
+.brand h1{margin:0;font-size:16px;color:var(--text)}
+.brand p{margin:0;font-size:11px;color:rgba(0,0,0,0.5)}
+
+.menu{display:flex;gap:8px;align-items:center}
+.menu a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--text);font-weight:600;position:relative;transition:var(--transition)}
+.menu a:hover{color:var(--accent);transform:translateY(-3px)}
+.menu a::after{content:"";position:absolute;left:10%;right:10%;bottom:6px;height:3px;border-radius:3px;background:var(--accent);transform:scaleX(0);opacity:0;transition:var(--transition);}
+.menu a:hover::after{transform:scaleX(1);opacity:1}
+.menu a.active{color:var(--accent)}
+.menu a.active::after{transform:scaleX(1);opacity:1}
+
+.cta{border:2px solid var(--text)}
+
+.nav-wrap.scrolled{background:var(--bg-scrolled);box-shadow:0 4px 20px rgba(0,0,0,0.4)}
+.nav-wrap.scrolled .menu a, .nav-wrap.scrolled .brand h1{color:var(--text-inverse)}
+
+/* Responsive */
+.hamburger{display:none;background:none;border:0;padding:8px}
+.bar{width:22px;height:2px;margin:4px 0;background:var(--text)}
+
+@media(max-width:800px){
+  .menu{display:none;position:absolute;top:var(--nav-height);left:0;right:0;background:var(--bg);flex-direction:column;padding:12px}
+  .menu.open{display:flex}
+  .hamburger{display:inline-block}
+}
+
+main{padding-top:calc(var(--nav-height) + 20px)}
+section{min-height:80vh;padding:20px}
